@@ -1,0 +1,11 @@
+{
+  "name": "calling_station_1000000",
+  "final_value": 1.493269784800301,
+  "final_score": 0.9813732638380417,
+  "final_exploitability": 1.1655146098140308,
+  "v_br": 1.5234339958448753,
+  "v_uniform": -0.09597000399161304,
+  "seconds": 2.3297007083892822,
+  "updates": 244,
+  "decisions": 1003797
+}

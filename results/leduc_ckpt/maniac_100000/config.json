@@ -1,0 +1,22 @@
+{
+  "method": "grpo",
+  "opponent": "maniac",
+  "seed": 0,
+  "budget": 100000,
+  "decisions_per_update": 4096,
+  "eval_every": 100000,
+  "group_size": 8,
+  "branch_k": 8,
+  "pi_noise": 0.0,
+  "max_branch_points": 0,
+  "n_hands": 1,
+  "lr": 0.03,
+  "epochs": 4,
+  "clip": 0.2,
+  "ent_coef": 0.01,
+  "adv_norm": "batch",
+  "hidden": 64,
+  "policy": "tabular",
+  "out": "results/leduc_ckpt",
+  "name": "maniac_100000"
+}

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>홀덤 vs PI-GRPO</title>
+<style>
+  :root {
+    --bg: #0f2219; --felt: #1f5f3f; --felt-edge: #174a31; --panel: #15301f;
+    --ink: #f2f4ef; --muted: #a9bcae; --you: #5fb4ff; --bot: #f2a65a;
+    --good: #2fd09d; --bad: #ff6b6b; --btn: #2a4a37;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.45 -apple-system, "Segoe UI", "Apple SD Gothic Neo", sans-serif; }
+  header { display: flex; align-items: baseline; gap: 16px; padding: 14px 20px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; }
+  header .meta { color: var(--muted); }
+  header .total { margin-left: auto; font-weight: 700; font-size: 17px; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 16px; padding: 0 20px 20px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  .toast { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.9);
+           padding: 14px 30px; border-radius: 999px; font-size: 26px; font-weight: 800;
+           background: rgba(10, 25, 18, .92); border: 3px solid var(--muted); color: var(--ink);
+           opacity: 0; transition: opacity .18s ease, transform .18s ease; pointer-events: none;
+           white-space: nowrap; z-index: 5; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+  .toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .toast.you { border-color: var(--you); color: var(--you); }
+  .toast.bot { border-color: var(--bot); color: var(--bot); }
+  .toast.dealer { border-color: var(--muted); color: var(--ink); font-size: 22px; }
+  .table { position: relative; background: radial-gradient(ellipse at center, var(--felt) 60%, var(--felt-edge) 100%);
+           border-radius: 220px / 140px; padding: 26px 20px; min-height: 520px;
+           display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+           border: 10px solid #12301f; }
+  .seat { text-align: center; }
+  .seat .who { font-weight: 700; margin-bottom: 8px; }
+  .seat.bot .who { color: var(--bot); } .seat.you .who { color: var(--you); }
+  .cards { display: flex; gap: 8px; justify-content: center; min-height: 104px; }
+  .card { width: 70px; height: 100px; border-radius: 9px; background: #fff; color: #1b1b1b;
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          font-weight: 800; font-size: 26px; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+  .card .s { font-size: 26px; line-height: 1; }
+  .card.red { color: #c0392b; }
+  .card.back { background: repeating-linear-gradient(45deg, #2d3f8f, #2d3f8f 6px, #3a4fa8 6px, #3a4fa8 12px);
+               border: 3px solid #fff; }
+  .card.slot { background: transparent; border: 2px dashed rgba(255,255,255,.25); box-shadow: none; }
+  .center { text-align: center; }
+  .pot { margin-top: 10px; font-weight: 700; font-size: 17px; }
+  .chips { color: var(--muted); font-size: 13px; margin-top: 4px; }
+  .controls { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  button { background: var(--btn); color: var(--ink); border: 1px solid #3d6650; border-radius: 10px;
+           padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; min-width: 120px; }
+  button:hover:not(:disabled) { background: #36604a; }
+  button:disabled { opacity: .35; cursor: default; }
+  button.primary { background: #2e6fb3; border-color: #4b8fd6; }
+  .panel { background: var(--panel); border-radius: 12px; padding: 14px 16px; margin-bottom: 14px; }
+  .panel h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); font-weight: 700; letter-spacing: .02em; }
+  .log { max-height: 220px; overflow-y: auto; font-size: 14px; }
+  .log div { padding: 2px 0; }
+  .log .you { color: var(--you); } .log .bot { color: var(--bot); } .log .dealer { color: var(--muted); }
+  .bar { display: grid; grid-template-columns: 90px 1fr 44px; gap: 8px; align-items: center; margin: 5px 0; font-size: 13px; }
+  .bar .track { background: #24402f; height: 12px; border-radius: 6px; overflow: hidden; }
+  .bar .fill { background: var(--bot); height: 100%; }
+  .result { text-align: center; margin-top: 12px; min-height: 52px; }
+  .result .big { font-size: 20px; font-weight: 800; }
+  .good { color: var(--good); } .bad { color: var(--bad); }
+  label { display: flex; gap: 8px; align-items: center; font-size: 14px; margin: 6px 0; cursor: pointer; }
+  .reads div { display: flex; justify-content: space-between; font-size: 13px; padding: 2px 0; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  svg { width: 100%; height: 60px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>헤즈업 리밋 홀덤 vs PI-GRPO 봇</h1>
+  <span class="meta" id="meta"></span>
+  <span class="total" id="total"></span>
+</header>
+<main>
+  <section>
+    <div class="table">
+      <div class="toast" id="toast"></div>
+      <div class="seat bot">
+        <div class="who"><span id="botName">봇</span> <span class="chips" id="botIn"></span></div>
+        <div class="cards" id="botCards"></div>
+      </div>
+      <div class="center">
+        <div class="cards" id="board"></div>
+        <div class="pot" id="pot"></div>
+      </div>
+      <div class="seat you">
+        <div class="cards" id="youCards"></div>
+        <div class="who" style="margin-top:8px">나 <span class="chips" id="youIn"></span></div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="b0" onclick="act(0)">폴드</button>
+      <button id="b1" onclick="act(1)">체크</button>
+      <button id="b2" onclick="act(2)">벳</button>
+      <button id="next" class="primary" onclick="nextHand()" style="display:none">다음 핸드</button>
+    </div>
+    <div class="result" id="result"></div>
+  </section>
+  <aside>
+    <div class="panel">
+      <h2>행동 기록</h2>
+      <div class="log" id="log"></div>
+    </div>
+    <div class="panel">
+      <h2>옵션</h2>
+      <label><input type="checkbox" id="showProbs"> 봇의 행동 확률 보기</label>
+      <label><input type="checkbox" id="reveal"> 폴드로 끝나도 봇 카드 공개</label>
+      <div id="probs" style="display:none; margin-top:8px"></div>
+      <label style="margin-top:10px">상대 봇
+        <select id="botSel" style="flex:1; background:#24402f; color:var(--ink); border:1px solid #3d6650; border-radius:6px; padding:4px"></select>
+      </label>
+      <div style="margin-top:6px; display:flex; gap:8px; align-items:center">
+        <button onclick="newMatch()" style="min-width:0">새 매치</button>
+        <span class="note">매치당 20핸드</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>봇이 파악한 나의 플레이 성향</h2>
+      <div class="reads" id="reads"></div>
+      <div class="note">봇은 내 카드를 보지 못합니다. 이 통계를 보고 전략을 바꿉니다.</div>
+    </div>
+    <div class="panel">
+      <h2>매치 중 내 칩 변화</h2>
+      <svg id="spark" viewBox="0 0 280 60" preserveAspectRatio="none"></svg>
+    </div>
+  </aside>
+</main>
+<script>
+const SUIT = { c: "♣", d: "♦", h: "♥", s: "♠" };
+const STREET = { Preflop: "프리플랍", Flop: "플랍", Turn: "턴", River: "리버" };
+const POS = { "Small blind": "스몰 블라인드", "Big blind": "빅 블라인드" };
+const ACT = { Fold: "폴드", Check: "체크", Call: "콜", Bet: "벳", Raise: "레이즈" };
+let S = null;
+
+function cardEl(c, kind) {
+  const d = document.createElement("div");
+  if (kind === "back") { d.className = "card back"; return d; }
+  if (kind === "slot") { d.className = "card slot"; return d; }
+  d.className = "card" + ("dh".includes(c.suit) ? " red" : "");
+  d.innerHTML = `<div>${c.rank === "T" ? "10" : c.rank}</div><div class="s">${SUIT[c.suit]}</div>`;
+  return d;
+}
+
+async function api(path, body) {
+  const r = await fetch(path, { method: body ? "POST" : "GET",
+    headers: { "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+  return r.json();
+}
+
+const reveal = () => document.getElementById("reveal").checked;
+async function refresh() { S = await api("/api/state" + (reveal() ? "?reveal=1" : "")); render(); }
+async function act(a) { S = await api("/api/act", { action: a, reveal: reveal() }); render(); }
+async function nextHand() { S = await api("/api/next", { reveal: reveal() }); render(); }
+async function newMatch() {
+  S = await api("/api/new", { hands: 20, reveal: reveal(), bot: document.getElementById("botSel").value });
+  render();
+}
+
+// show each new log entry in the middle of the table, one after another
+let seenLog = 0, seenHand = null, toastQueue = [], toastBusy = false;
+function queueToasts() {
+  if (S.hand_key !== seenHand) { seenHand = S.hand_key; seenLog = 0; }   // a new hand started
+  S.log.slice(seenLog).forEach(e => toastQueue.push(e));
+  seenLog = S.log.length;
+  if (!toastBusy) nextToast();
+}
+function nextToast() {
+  const e = toastQueue.shift(), el = document.getElementById("toast");
+  if (!e) { toastBusy = false; return; }
+  toastBusy = true;
+  el.className = "toast " + e.who;
+  el.textContent = e.who === "dealer" ? `${STREET[e.street]} 카드 공개`
+                                      : `${e.who === "you" ? "나" : "봇"}: ${ACT[e.action]}`;
+  requestAnimationFrame(() => el.classList.add("show"));
+  setTimeout(() => { el.classList.remove("show"); setTimeout(nextToast, 200); },
+             e.who === "you" ? 700 : 1100);
+}
+
+function render() {
+  queueToasts();
+  const sel = document.getElementById("botSel");
+  if (!sel.options.length) S.bots.forEach(b => sel.add(new Option(b, b, false, b === S.bot_name)));
+  document.getElementById("botName").textContent = "봇: " + S.bot_name;
+  document.getElementById("meta").textContent =
+    `핸드 ${S.hand} / ${S.n_hands} · 나: ${POS[S.you_position]} · ${STREET[S.street]}`;
+  const t = S.total;
+  const tot = document.getElementById("total");
+  tot.textContent = `매치 누적: ${t > 0 ? "+" : ""}${t}칩`;
+  tot.className = "total " + (t > 0 ? "good" : t < 0 ? "bad" : "");
+
+  const bc = document.getElementById("botCards"); bc.innerHTML = "";
+  (S.bot_cards || [null, null]).forEach(c => bc.appendChild(cardEl(c, c ? null : "back")));
+  const yc = document.getElementById("youCards"); yc.innerHTML = "";
+  S.you_cards.forEach(c => yc.appendChild(cardEl(c)));
+  const bd = document.getElementById("board"); bd.innerHTML = "";
+  for (let i = 0; i < 5; i++) bd.appendChild(S.board[i] ? cardEl(S.board[i]) : cardEl(null, "slot"));
+  document.getElementById("pot").textContent = `팟 ${S.pot}`;
+  document.getElementById("youIn").textContent = `· 베팅 ${S.you_in}`;
+  document.getElementById("botIn").textContent = `· 베팅 ${S.bot_in}`;
+
+  const [f, c, r] = S.legal;
+  const b0 = document.getElementById("b0"), b1 = document.getElementById("b1"), b2 = document.getElementById("b2");
+  b0.disabled = !f; b1.disabled = !c; b2.disabled = !r;
+  b1.textContent = S.facing ? `콜 ${S.to_call}` : "체크";
+  b2.textContent = (S.facing || S.street === "Preflop" ? "레이즈 " : "벳 ") + S.bet_size;
+  const done = !!S.result;
+  [b0, b1, b2].forEach(b => b.style.display = done ? "none" : "");
+  document.getElementById("next").style.display = done && !S.match_over ? "" : "none";
+
+  const res = document.getElementById("result");
+  if (done) {
+    const r = S.result, cls = r.you > 0 ? "good" : r.you < 0 ? "bad" : "";
+    res.innerHTML = `<div class="big ${cls}">${r.you > 0 ? "승리" : r.you < 0 ? "패배" : "무승부"} ${r.you > 0 ? "+" : ""}${r.you}칩</div>
+      <div class="note">이번 핸드 카드 luck ${r.card_luck > 0 ? "+" : ""}${r.card_luck} · luck을 뺀 결과 ${r.luck_adjusted > 0 ? "+" : ""}${r.luck_adjusted}
+      ${S.match_over ? " · <b>매치 종료</b> — 새 매치를 눌러 다시 시작하세요" : ""}</div>`;
+  } else {
+    res.innerHTML = S.your_turn ? `<div class="note">내 차례입니다</div>` : "";
+  }
+
+  const log = document.getElementById("log"); log.innerHTML = "";
+  S.log.forEach(e => {
+    const d = document.createElement("div"); d.className = e.who;
+    d.textContent = e.who === "dealer" ? `— ${STREET[e.street]} 카드 공개` : `${e.who === "you" ? "나" : "봇"}: ${ACT[e.action]}`;
+    log.appendChild(d);
+  });
+  log.scrollTop = log.scrollHeight;
+
+  const pr = document.getElementById("probs");
+  pr.style.display = document.getElementById("showProbs").checked && S.bot_probs ? "" : "none";
+  if (S.bot_probs) {
+    pr.innerHTML = '<div class="note" style="margin-bottom:4px">봇의 마지막 결정</div>' +
+      ["폴드", "체크 / 콜", "벳 / 레이즈"].map((n, i) =>
+        `<div class="bar"><span>${n}</span><div class="track"><div class="fill" style="width:${100 * S.bot_probs[i]}%"></div></div><span>${S.bot_probs[i].toFixed(2)}</span></div>`).join("");
+  }
+
+  document.getElementById("reads").innerHTML = Object.entries(S.bot_reads)
+    .map(([k, v]) => `<div><span>${k}</span><b>${v.toFixed(2)}</b></div>`).join("");
+
+  const h = S.history, svg = document.getElementById("spark");
+  if (h.length) {
+    let acc = 0; const pts = [0, ...h.map(x => (acc += x))];
+    const lo = Math.min(...pts, -1), hi = Math.max(...pts, 1);
+    const X = i => (i / Math.max(pts.length - 1, 1)) * 276 + 2, Y = v => 56 - ((v - lo) / (hi - lo)) * 52;
+    svg.innerHTML = `<line x1="0" x2="280" y1="${Y(0)}" y2="${Y(0)}" stroke="#4d6b58" stroke-dasharray="3 3"/>
+      <polyline fill="none" stroke="#5fb4ff" stroke-width="2" points="${pts.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}"/>`;
+  } else svg.innerHTML = "";
+}
+
+document.getElementById("showProbs").addEventListener("change", render);
+document.getElementById("reveal").addEventListener("change", refresh);
+refresh();
+</script>
+</body>
+</html>

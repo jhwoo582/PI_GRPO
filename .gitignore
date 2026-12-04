@@ -1,0 +1,26 @@
+# 환경·캐시
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+
+# 작업 메모 (제출물 아님)
+IDEA.md
+PLAN.md
+PPT_OUTLINE.md
+report/backup/
+
+# 용량이 큰 중간 산출물 (스크립트로 다시 생성 가능)
+figures/adaptation*.csv
+
+# 파일럿·초기 실험 (보고서에 쓰지 않음)
+results/pilot/
+results/smoke/
+results/holdem_pilot/
+results/match_pilot/
+results/match_v2pilot/
+results/match_ent05/
+results/match_ent05_*.txt
+results/match_G2.txt
+results/match_G8.txt

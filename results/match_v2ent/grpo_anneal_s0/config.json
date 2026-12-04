@@ -1,0 +1,22 @@
+{
+  "method": "grpo",
+  "seed": 0,
+  "budget": 3000000,
+  "n_hands": 20,
+  "matches_per_update": 64,
+  "group_size": 4,
+  "lr": 0.001,
+  "epochs": 4,
+  "ent_coef": 0.05,
+  "ent_coef_end": 0.005,
+  "hidden": 128,
+  "pi_anneal_frac": 0.5,
+  "eval_every": 250000,
+  "eval_matches": 100,
+  "pool": "v2",
+  "out": "results/match_v2ent",
+  "name": "grpo_anneal_s0",
+  "group": "none",
+  "correct": "none",
+  "credit": "rtg"
+}

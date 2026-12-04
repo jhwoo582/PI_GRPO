@@ -1,0 +1,11 @@
+{
+  "name": "maniac_100000",
+  "final_value": 1.4593995317028714,
+  "final_score": 0.7349117652101427,
+  "final_exploitability": 1.306438244954006,
+  "v_br": 2.295539166666667,
+  "v_uniform": -0.858654513888889,
+  "seconds": 0.3873910903930664,
+  "updates": 25,
+  "decisions": 102712
+}

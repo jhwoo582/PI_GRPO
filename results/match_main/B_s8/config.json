@@ -1,0 +1,20 @@
+{
+  "method": "B",
+  "seed": 8,
+  "budget": 1500000,
+  "n_hands": 20,
+  "matches_per_update": 64,
+  "group_size": 4,
+  "lr": 0.001,
+  "epochs": 4,
+  "ent_coef": 0.01,
+  "hidden": 128,
+  "pi_anneal_frac": 0.5,
+  "eval_every": 100000,
+  "eval_matches": 100,
+  "out": "results/match_main",
+  "name": "B_s8",
+  "group": "opp",
+  "correct": "all",
+  "credit": "rtg"
+}

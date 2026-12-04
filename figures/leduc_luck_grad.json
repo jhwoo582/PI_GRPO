@@ -1,0 +1,326 @@
+[
+  {
+    "opponent": "calling_station",
+    "stage": "untrained",
+    "correction": "none",
+    "rel_mse": 2.4167755751628848,
+    "rel_bias_sq": 0.009541675964307505,
+    "rel_var": 2.407233899198577,
+    "cos": 0.5357554054253774
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "untrained",
+    "correction": "exact",
+    "rel_mse": 0.6632423438110989,
+    "rel_bias_sq": 0.00231563852708546,
+    "rel_var": 0.6609267052840134,
+    "cos": 0.7771434208612057
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "untrained",
+    "correction": "allin",
+    "rel_mse": 1.2676608663386542,
+    "rel_bias_sq": 0.005082846426112306,
+    "rel_var": 1.2625780199125418,
+    "cos": 0.6632437341421212
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "untrained",
+    "correction": "bad (3x allin)",
+    "rel_mse": 3.2696486819625683,
+    "rel_bias_sq": 0.008063560326078656,
+    "rel_var": 3.2615851216364895,
+    "cos": 0.48989712344099834
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "mid (100k)",
+    "correction": "none",
+    "rel_mse": 9.729726558276099,
+    "rel_bias_sq": 0.025985726282468383,
+    "rel_var": 9.70374083199363,
+    "cos": 0.2911484816744413
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "mid (100k)",
+    "correction": "exact",
+    "rel_mse": 3.4450421421910193,
+    "rel_bias_sq": 0.013997015821721113,
+    "rel_var": 3.4310451263692983,
+    "cos": 0.47637336920743706
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "mid (100k)",
+    "correction": "allin",
+    "rel_mse": 5.291353585897073,
+    "rel_bias_sq": 0.018341894454001167,
+    "rel_var": 5.273011691443072,
+    "cos": 0.39070615874376874
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "mid (100k)",
+    "correction": "bad (3x allin)",
+    "rel_mse": 14.996052508051305,
+    "rel_bias_sq": 0.05625264862474107,
+    "rel_var": 14.939799859426564,
+    "cos": 0.2503131553761946
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "trained (1M)",
+    "correction": "none",
+    "rel_mse": 291.04464646222897,
+    "rel_bias_sq": 0.6110887183537945,
+    "rel_var": 290.43355774387516,
+    "cos": 0.027284411121936292
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "trained (1M)",
+    "correction": "exact",
+    "rel_mse": 31.12975949059538,
+    "rel_bias_sq": 0.06753627362263848,
+    "rel_var": 31.06222321697274,
+    "cos": 0.16992549122611073
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "trained (1M)",
+    "correction": "allin",
+    "rel_mse": 132.2334446090154,
+    "rel_bias_sq": 0.14094978694337848,
+    "rel_var": 132.09249482207204,
+    "cos": 0.052064910669108774
+  },
+  {
+    "opponent": "calling_station",
+    "stage": "trained (1M)",
+    "correction": "bad (3x allin)",
+    "rel_mse": 265.87357235037933,
+    "rel_bias_sq": 0.835027411807505,
+    "rel_var": 265.0385449385718,
+    "cos": 0.05238138059673178
+  },
+  {
+    "opponent": "rock",
+    "stage": "untrained",
+    "correction": "none",
+    "rel_mse": 6.76835422366164,
+    "rel_bias_sq": 0.020492659028377123,
+    "rel_var": 6.747861564633263,
+    "cos": 0.36171241785958114
+  },
+  {
+    "opponent": "rock",
+    "stage": "untrained",
+    "correction": "exact",
+    "rel_mse": 1.422168123249791,
+    "rel_bias_sq": 0.0060644043033839376,
+    "rel_var": 1.416103718946407,
+    "cos": 0.6494642958828517
+  },
+  {
+    "opponent": "rock",
+    "stage": "untrained",
+    "correction": "allin",
+    "rel_mse": 3.049061287891011,
+    "rel_bias_sq": 0.009756866147272173,
+    "rel_var": 3.039304421743739,
+    "cos": 0.5016847696463838
+  },
+  {
+    "opponent": "rock",
+    "stage": "untrained",
+    "correction": "bad (3x allin)",
+    "rel_mse": 11.42579238743291,
+    "rel_bias_sq": 0.04391001507796497,
+    "rel_var": 11.381882372354946,
+    "cos": 0.287116475052037
+  },
+  {
+    "opponent": "rock",
+    "stage": "mid (100k)",
+    "correction": "none",
+    "rel_mse": 27.711881487954905,
+    "rel_bias_sq": 0.12354551018875842,
+    "rel_var": 27.588335977766146,
+    "cos": 0.1762984950792875
+  },
+  {
+    "opponent": "rock",
+    "stage": "mid (100k)",
+    "correction": "exact",
+    "rel_mse": 5.644053405137976,
+    "rel_bias_sq": 0.01839139394066057,
+    "rel_var": 5.625662011197315,
+    "cos": 0.4000279132456678
+  },
+  {
+    "opponent": "rock",
+    "stage": "mid (100k)",
+    "correction": "allin",
+    "rel_mse": 11.012978822284788,
+    "rel_bias_sq": 0.03749693668441747,
+    "rel_var": 10.97548188560037,
+    "cos": 0.2852040576793821
+  },
+  {
+    "opponent": "rock",
+    "stage": "mid (100k)",
+    "correction": "bad (3x allin)",
+    "rel_mse": 45.94461816991883,
+    "rel_bias_sq": 0.1335674115707877,
+    "rel_var": 45.811050758348046,
+    "cos": 0.15993031655141848
+  },
+  {
+    "opponent": "rock",
+    "stage": "trained (1M)",
+    "correction": "none",
+    "rel_mse": 126.51153263891376,
+    "rel_bias_sq": 0.3438890641910031,
+    "rel_var": 126.16764357472276,
+    "cos": 0.09185395799998339
+  },
+  {
+    "opponent": "rock",
+    "stage": "trained (1M)",
+    "correction": "exact",
+    "rel_mse": 15.317310516191016,
+    "rel_bias_sq": 0.04871022942812232,
+    "rel_var": 15.268600286762894,
+    "cos": 0.29177644836416544
+  },
+  {
+    "opponent": "rock",
+    "stage": "trained (1M)",
+    "correction": "allin",
+    "rel_mse": 38.33878559421265,
+    "rel_bias_sq": 0.08344396944472393,
+    "rel_var": 38.25534162476793,
+    "cos": 0.15294928749173203
+  },
+  {
+    "opponent": "rock",
+    "stage": "trained (1M)",
+    "correction": "bad (3x allin)",
+    "rel_mse": 176.0798760249849,
+    "rel_bias_sq": 0.41658792909277836,
+    "rel_var": 175.66328809589214,
+    "cos": 0.056328447874454034
+  },
+  {
+    "opponent": "maniac",
+    "stage": "untrained",
+    "correction": "none",
+    "rel_mse": 3.096282318356871,
+    "rel_bias_sq": 0.007828640541880656,
+    "rel_var": 3.0884536778149903,
+    "cos": 0.4972550959016949
+  },
+  {
+    "opponent": "maniac",
+    "stage": "untrained",
+    "correction": "exact",
+    "rel_mse": 1.3107284529445258,
+    "rel_bias_sq": 0.00411068416038591,
+    "rel_var": 1.3066177687841398,
+    "cos": 0.6610435563165341
+  },
+  {
+    "opponent": "maniac",
+    "stage": "untrained",
+    "correction": "allin",
+    "rel_mse": 1.7755907586749966,
+    "rel_bias_sq": 0.005278735975087501,
+    "rel_var": 1.7703120226999092,
+    "cos": 0.6010743633135849
+  },
+  {
+    "opponent": "maniac",
+    "stage": "untrained",
+    "correction": "bad (3x allin)",
+    "rel_mse": 5.992808441158553,
+    "rel_bias_sq": 0.02526057578326271,
+    "rel_var": 5.96754786537529,
+    "cos": 0.3729773944961147
+  },
+  {
+    "opponent": "maniac",
+    "stage": "mid (100k)",
+    "correction": "none",
+    "rel_mse": 13.716674633148836,
+    "rel_bias_sq": 0.05563744795974292,
+    "rel_var": 13.661037185189093,
+    "cos": 0.25732373959788046
+  },
+  {
+    "opponent": "maniac",
+    "stage": "mid (100k)",
+    "correction": "exact",
+    "rel_mse": 3.003027115915368,
+    "rel_bias_sq": 0.009810072981524528,
+    "rel_var": 2.993217042933843,
+    "cos": 0.5044380965062379
+  },
+  {
+    "opponent": "maniac",
+    "stage": "mid (100k)",
+    "correction": "allin",
+    "rel_mse": 5.285868922001045,
+    "rel_bias_sq": 0.025645162025304216,
+    "rel_var": 5.260223759975741,
+    "cos": 0.40218321783369554
+  },
+  {
+    "opponent": "maniac",
+    "stage": "mid (100k)",
+    "correction": "bad (3x allin)",
+    "rel_mse": 19.25892810639173,
+    "rel_bias_sq": 0.07439277651164967,
+    "rel_var": 19.184535329880077,
+    "cos": 0.23028900419536427
+  },
+  {
+    "opponent": "maniac",
+    "stage": "trained (1M)",
+    "correction": "none",
+    "rel_mse": 114.1885999729153,
+    "rel_bias_sq": 0.2235801651804618,
+    "rel_var": 113.96501980773483,
+    "cos": 0.0846604634591407
+  },
+  {
+    "opponent": "maniac",
+    "stage": "trained (1M)",
+    "correction": "exact",
+    "rel_mse": 8.100379161296159,
+    "rel_bias_sq": 0.018976164182120114,
+    "rel_var": 8.081402997114038,
+    "cos": 0.38497326833121254
+  },
+  {
+    "opponent": "maniac",
+    "stage": "trained (1M)",
+    "correction": "allin",
+    "rel_mse": 31.93949596174804,
+    "rel_bias_sq": 0.07058550995179122,
+    "rel_var": 31.86891045179625,
+    "cos": 0.1592417786583558
+  },
+  {
+    "opponent": "maniac",
+    "stage": "trained (1M)",
+    "correction": "bad (3x allin)",
+    "rel_mse": 162.80391835035883,
+    "rel_bias_sq": 0.3388654806267059,
+    "rel_var": 162.46505286973212,
+    "cos": 0.06229855107556494
+  }
+]
