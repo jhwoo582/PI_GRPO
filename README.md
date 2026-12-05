@@ -11,9 +11,9 @@ critic이 없는 GRPO는 그룹 평균 보상을 baseline으로 쓰기 때문에
 
 ## 주요 결과
 
-숨겨진 상대 유형과 20핸드 매치를 치는 Heads-up Limit Hold'em, 학습자 결정 300만 회, seed 10개.
+숨겨진 상대 유형과 20핸드 매치를 치는 Heads-up Limit Hold'em, 상호작용 300만 회, seed 10개. 상호작용 1회는 학습자가 행동을 한 번 고르는 것(환경 step 1회)이다.
 
-| 방법 | 최종 (학습 상대) | 최종 (held-out 상대) | 1.8칩/핸드 도달 결정 수 |
+| 방법 | 최종 (학습 상대) | 최종 (held-out 상대) | 1.8칩/핸드 도달 상호작용 수 |
 |---|---|---|---|
 | GRPO | 1.93 | 0.59 | 158만 |
 | SS-GRPO | 1.97 | 0.77 | 128만 |
@@ -32,7 +32,7 @@ GRPO 대비 차이 (같은 seed끼리 짝지은 평균 ± 95% 신뢰구간, 칩/
 
 - 축소형 포커인 Leduc Hold'em에서 정확한 policy gradient와 비교한 결과, 운 보정은 **편향 없이 gradient 오차를 1.7–13배 줄였다** ([figures/leduc_luck_grad.png](figures/leduc_luck_grad.png)).
 - 상대 정책을 모를 때는 틀린 상대 모델이 편향을 만든다. 이 경우 카드 운만 빼거나(chance only), 근사 모델에 자기 보정(calibrated)을 함께 쓰는 것이 안전했다.
-- 한계: 승률 계산 때문에 결정당 계산 시간이 약 4.5배 늘어난다. 표본 효율이 중요한 환경(시뮬레이션이 비싼 환경)에 적합하다.
+- 한계: 승률 계산 때문에 상호작용당 계산 시간이 약 4.5배 늘어난다. 상호작용 한 번이 비싼 환경에 적합하다.
 
 | CV-GRPO의 운 보정 예시 | 학습된 정책의 상대 적응 |
 |---|---|
@@ -67,7 +67,7 @@ python scripts/replay.py --policy results/match_v2main/B_s0/policy.pt --opponent
 
 ## 실험 재현
 
-실행 시간은 학습 로그 기준 run 하나(300만 결정)에 GRPO 약 1.5분, CV-GRPO 약 6분이다 (Apple M5). `sweep_match.py`는 여러 run을 병렬로 실행하며(`--jobs`, 기본 8), `--` 뒤의 인자는 `train_match.py`로 전달된다.
+실행 시간은 학습 로그 기준 run 하나(상호작용 300만 회)에 GRPO 약 1.5분, CV-GRPO 약 6분이다 (Apple M5). `sweep_match.py`는 여러 run을 병렬로 실행하며(`--jobs`, 기본 8), `--` 뒤의 인자는 `train_match.py`로 전달된다.
 
 ### 1. 주요 비교 (결과 1–5)
 
@@ -109,7 +109,7 @@ python scripts/sweep_match.py --methods B_cal,B_avg,B_avg_cal --seeds 0-9 --tag 
 ### 5. Leduc Hold'em gradient 오차 (결과 8–9)
 
 ```bash
-# 학습 단계별 tabular 정책 (10만, 100만 결정)
+# 학습 단계별 tabular 정책 (10만, 100만 상호작용)
 for opp in calling_station rock maniac; do
   for b in 100000 1000000; do
     python scripts/train.py --method grpo --policy tabular --opponent $opp --budget $b \

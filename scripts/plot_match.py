@@ -61,7 +61,7 @@ def main():
             ax.plot(x, mu, color=c, lw=2, label=LABELS.get(m, m))
             ax.fill_between(x, mu - ci, mu + ci, color=c, alpha=0.15, lw=0)
         ax.set_title(title)
-        ax.set_xlabel("simulated decisions (millions)")
+        ax.set_xlabel("interactions (learner actions, millions)")
         ax.grid(alpha=0.25, lw=0.6)
     axes[0].set_ylabel("chips per hand (duplicate, no PI)")
     axes[1].legend(frameon=False, fontsize=9, loc="lower right")

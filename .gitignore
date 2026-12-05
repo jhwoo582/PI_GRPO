@@ -24,3 +24,6 @@ results/match_ent05/
 results/match_ent05_*.txt
 results/match_G2.txt
 results/match_G8.txt
+
+# PowerPoint 잠금 파일
+~$*
