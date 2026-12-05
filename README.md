@@ -51,9 +51,27 @@ pytest -q          # 14 passed
 
 `open_spiel`은 OpenSpiel과 규칙·보상이 일치하는지 확인하는 테스트(`tests/test_*openspiel*.py`, `tests/test_evaluate.py`)에만 쓴다.
 
-## 학습된 모델로 바로 해 보기
+## 학습된 모델 다운로드
 
-학습된 정책은 저장소에 포함되어 있다: `results/match_v2main/<방법>_s<seed>/policy.pt` (각 약 200KB).
+보고서의 모든 학습된 정책(PyTorch `state_dict`, 각 약 200KB)은 저장소에 포함되어 있다. 경로는 `results/<실험>/<방법>_s<seed>/policy.pt`이고, 같은 폴더의 `config.json`에 학습 설정, `log.csv`에 학습 로그가 있다.
+
+| 모델 | 다운로드 |
+|---|---|
+| CV-GRPO (제안 방법, 브라우저 대전 기본값) | [B_s8/policy.pt](https://github.com/jhwoo582/PI_GRPO/raw/main/results/match_v2main/B_s8/policy.pt) |
+| SS+CV-GRPO (최고 성능) | [AB_s3/policy.pt](https://github.com/jhwoo582/PI_GRPO/raw/main/results/match_v2main/AB_s3/policy.pt) |
+| 주요 결과 전체 (15개 방법 × seed 10) | [results/match_v2main/](https://github.com/jhwoo582/PI_GRPO/tree/main/results/match_v2main) |
+| 엔트로피 실험 | [results/match_v2ent/](https://github.com/jhwoo582/PI_GRPO/tree/main/results/match_v2ent) |
+| Leduc 실험 (tabular 정책) | [results/leduc_ckpt/](https://github.com/jhwoo582/PI_GRPO/tree/main/results/leduc_ckpt) |
+| 저장소 전체 (zip) | [main.zip](https://github.com/jhwoo582/PI_GRPO/archive/refs/heads/main.zip) |
+
+폴더 이름의 방법 코드는 아래 [방법 이름 대응](#방법-이름-대응) 표를 참고한다.
+
+```python
+from holdem.match import load_policy
+policy = load_policy("results/match_v2main/B_s8/policy.pt")
+```
+
+## 학습된 모델로 바로 해 보기
 
 ```bash
 # 브라우저에서 학습된 봇과 대전 (http://localhost:8765)
