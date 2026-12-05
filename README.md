@@ -148,16 +148,16 @@ python scripts/adaptation_gif.py --method B --label CV-GRPO
 ## 저장소 구조
 
 ```
-holdem/      Heads-up Limit Hold'em 규칙(game.py), 매치·상대 풀·luck·advantage(match.py), 정책과 PPO-clip 업데이트(rl.py)
+holdem/      Heads-up Limit Hold'em 규칙(game.py), 매치·상대 유형·luck·advantage(match.py), 정책과 PPO-clip 업데이트(rl.py)
 leduc/       Leduc Hold'em 규칙, 상대, 정확한 policy gradient 계산(exact_grad.py)
 scripts/     학습, sweep, 분석, 그림, 브라우저 대전 서버
 tests/       pytest (규칙, luck 항 평균 0, OpenSpiel 교차 검증 등)
 web/         브라우저 대전 화면
 opponents/   Leduc CFR+ 상대 테이블
 results/     학습 로그(log.csv), 설정(config.json), 학습된 정책(policy.pt), 요약(*.txt)
-  match_v2main/   보고서의 주요 결과 (현재 상대 풀 v2)
+  match_v2main/   보고서의 주요 결과 (현재 상대 유형 v2)
   match_v2ent/    엔트로피 실험
-  match_main/     첫 상대 풀(v1) 결과 (상대 풀 재설계 근거, 운 보정 예시 핸드)
+  match_main/     첫 상대 유형(v1) 결과 (상대 유형 재설계 근거, 운 보정 예시 핸드)
   leduc_ckpt/     Leduc 실험의 tabular 정책
 figures/     보고서 그림
 report/      발표 자료 (PDF, PPTX)
